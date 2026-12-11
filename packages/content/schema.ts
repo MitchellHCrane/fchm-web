@@ -28,15 +28,41 @@ export type ImageRef = z.infer<typeof imageRefSchema>;
 /*  Shared (global) config — identical across every tenant                     */
 /* -------------------------------------------------------------------------- */
 
+export interface CompanyOffice {
+  /** stable slug, used for Schema.org @id fragments */
+  id: string;
+  /** "Corporate Headquarters" | "South Jordan Loan Origination Office" */
+  label: string;
+  address: PostalAddress;
+  /** "Main Office" | "Direct Phone" */
+  phoneLabel: string;
+  /** display format, e.g. "385-999-1871" */
+  phone: string;
+  /** "Company NMLS" | "Branch NMLS" */
+  nmlsLabel: string;
+  nmls: string;
+}
+
 export interface SharedConfig {
   company: {
+    /** brand/display name — used in titles, og:site_name */
     legalName: string;
+    /** registered entity name — used in license disclosures + Schema.org legalName */
+    legalEntityName: string;
     corporateNmls: string; // "1843"
     /** rendered verbatim in every footer */
     stateDisclosure: string;
+    /** further regulator lines rendered under stateDisclosure */
+    additionalStateDisclosures: string[];
     fax: string;
-    /** default corporate address; an officer may override */
+    /** business emails shown on every site (first = primary) */
+    emails: string[];
+    principal: { name: string; title: string; nmls: string };
+    nmlsConsumerAccessUrl: string;
+    /** default corporate address (= the HQ office); an officer may override */
     address: PostalAddress;
+    /** every physical office, HQ first */
+    offices: CompanyOffice[];
   };
   brand: {
     palette: {
@@ -57,6 +83,7 @@ export interface SharedConfig {
     referral: string;
     corporateReview: string;
     corporateMaps: string;
+    companySite: string;
   };
   analytics: { ga4MeasurementId?: string };
   /** apex domain every officer subdomain lives under */
@@ -81,6 +108,7 @@ export const RESOURCE_CARD_IDS = [
 export type ResourceCardId = (typeof RESOURCE_CARD_IDS)[number];
 
 export const OFFICER_SECTION_IDS = [
+  "about",
   "whyChoose",
   "socialVerse",
   "introVideo",
@@ -177,6 +205,22 @@ export const officerSchema = z.object({
     .array(z.object({ quote: z.string(), author: z.string() }))
     .optional(),
   faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+
+  /** "About" section: short stat tiles shown with the bio, e.g.
+   *  { value: "30+", label: "years in mortgage lending" }. Only verified facts. */
+  highlights: z
+    .array(z.object({ value: z.string(), label: z.string() }))
+    .optional(),
+  /** Rendered in the About section and as Schema.org alumniOf/hasCredential. */
+  education: z
+    .array(z.object({ school: z.string(), credential: z.string() }))
+    .optional(),
+  /** Schema.org knowsAbout — specialties, in plain words. */
+  knowsAbout: z.array(z.string()).optional(),
+  /** States the officer is licensed in (full names). */
+  licensedStates: z.array(z.string()).optional(),
+  /** Real job title when it differs from credentialTitle (e.g. "President & CEO"). */
+  jobTitle: z.string().optional(),
 
   seo: z
     .object({

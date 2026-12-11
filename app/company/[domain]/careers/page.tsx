@@ -1,3 +1,4 @@
+import { telHref } from "@config/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCompanyTenant, companyContent, formatPhone } from "@content/company";
@@ -40,7 +41,6 @@ export default async function CareersPage({ params }: { params: Params }) {
             "Join First Class Home Mortgage and thrive as a loan officer with industry-best compensation, powerful technology, and unbeatable support.",
           url,
           image: `https://${tenant.host}${companyContent.ogImages.careers}`,
-          withSearchAction: true,
         })}
       />
       <div className="max-w-4xl mx-auto text-center space-y-6 mb-24">
@@ -88,7 +88,7 @@ export default async function CareersPage({ params }: { params: Params }) {
       <TwoBtnCTA
         title="We are Hiring Experienced Loan Officers"
         subtitle="Join our South Jordan office and thrive with a winning team, or make a referral and get rewarded – it's that easy!"
-        primaryButton={{ label: `Call ${formattedPhone}`, href: `tel:${tenant.phone}` }}
+        primaryButton={{ label: `Call ${formattedPhone}`, href: telHref(tenant.phone) }}
         secondaryButton={{ label: "Make a Referral", href: companyContent.referralUrl, target: "_blank" }}
       />
     </div>

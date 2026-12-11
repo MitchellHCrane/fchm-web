@@ -74,3 +74,74 @@ export function Faq({ officer }: { officer: Officer }) {
     </section>
   );
 }
+
+/** "About" section: the officer's full bio, verified highlight tiles and
+ *  education. Plain server-rendered HTML so search and AI crawlers read it. */
+export function About({ officer }: { officer: Officer }) {
+  const paragraphs = Array.isArray(officer.bio) ? officer.bio : [officer.bio];
+  return (
+    <section id="about" style={{ margin: "64px auto", maxWidth: 1024, padding: "0 8%" }}>
+      <h2 style={{ textAlign: "center", fontSize: 36 }}>About {officer.firstName}</h2>
+
+      {officer.highlights?.length ? (
+        <ul
+          style={{
+            listStyle: "none",
+            padding: 0,
+            margin: "32px 0",
+            display: "grid",
+            gap: 16,
+            gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+          }}
+        >
+          {officer.highlights.map((h) => (
+            <li
+              key={h.label}
+              style={{
+                background: "#fff",
+                borderRadius: "var(--radius-md)",
+                padding: "20px 16px",
+                textAlign: "center",
+                boxShadow: "0 8px 16px rgba(145,149,157,0.3)",
+              }}
+            >
+              <span style={{ display: "block", fontSize: 30, fontWeight: 900, color: "var(--color-primary-dark)" }}>
+                {h.value}
+              </span>
+              <span style={{ display: "block", marginTop: 4, fontSize: 14 }}>{h.label}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {paragraphs.map((p, i) => (
+        <p key={i} style={{ lineHeight: 1.6 }}>
+          {p}
+        </p>
+      ))}
+
+      {officer.education?.length || officer.licensedStates?.length ? (
+        <dl style={{ marginTop: 24, lineHeight: 1.6 }}>
+          {officer.education?.length ? (
+            <>
+              <dt style={{ fontWeight: 900 }}>Education</dt>
+              {officer.education.map((e) => (
+                <dd key={e.school + e.credential} style={{ margin: 0 }}>
+                  {e.credential}, {e.school}
+                </dd>
+              ))}
+            </>
+          ) : null}
+          {officer.licensedStates?.length ? (
+            <>
+              <dt style={{ fontWeight: 900, marginTop: 12 }}>Licensed in</dt>
+              <dd style={{ margin: 0 }}>{officer.licensedStates.join(", ")}</dd>
+            </>
+          ) : null}
+          <dt style={{ fontWeight: 900, marginTop: 12 }}>NMLS</dt>
+          <dd style={{ margin: 0 }}>#{officer.nmls}</dd>
+        </dl>
+      ) : null}
+    </section>
+  );
+}

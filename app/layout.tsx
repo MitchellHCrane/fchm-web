@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: `%s | ${shared.company.legalName}`,
   },
   description:
-    "First Class Home Mortgage — nationwide mortgage lending. Regulated by State of Utah Division of Real Estate NMLS #1843.",
+    "First Class Home Mortgage LLC — Utah mortgage company with offices in South Jordan, UT. Company NMLS #1843. Regulated by State of Utah Division of Real Estate.",
   // Served from /brand/, which every host passes through unrewritten (see
   // scripts/gen-redirects.mjs). Root-relative /favicon.ico would be rewritten
   // into the per-host tree (/sites/<slug>/favicon.ico) and 404.

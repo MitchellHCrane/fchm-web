@@ -3,6 +3,8 @@ import { domainKeys, getCompanyTenant } from "@content/company";
 import { Navbar } from "@ui/company/Navbar";
 import { Banner } from "@ui/company/Banner";
 import { Footer } from "@ui/company/Footer";
+import { JsonLd } from "@seo/JsonLd";
+import { companyGraphSchema } from "@seo/schema";
 
 export const dynamicParams = false;
 
@@ -25,6 +27,8 @@ export default async function CompanyLayout({
 
   return (
     <div className="flex flex-col mx-auto bg-white">
+      {/* Organization + both office locations, on every company page. */}
+      <JsonLd data={companyGraphSchema()} />
       <Navbar phone={tenant.phone} />
       <Banner />
       {children}

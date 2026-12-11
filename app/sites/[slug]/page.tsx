@@ -4,7 +4,7 @@ import { getOfficer, officerSlugs } from "@content/officers";
 import { OfficerSite } from "@ui/site/OfficerSite";
 import { buildOfficerMetadata } from "@seo/metadata";
 import { JsonLd } from "@seo/JsonLd";
-import { realEstateAgentSchema, faqPageSchema } from "@seo/schema";
+import { realEstateAgentSchema, personSchema, faqPageSchema } from "@seo/schema";
 
 export const dynamic = "error"; // fully static; fail the build on accidental dynamic use
 export const dynamicParams = false;
@@ -34,6 +34,7 @@ export default async function OfficerPage({ params }: { params: Params }) {
   return (
     <>
       <JsonLd data={realEstateAgentSchema(officer)} />
+      <JsonLd data={personSchema(officer)} />
       {officer.faq?.length ? <JsonLd data={faqPageSchema(officer.faq)} /> : null}
       <OfficerSite officer={officer} />
     </>

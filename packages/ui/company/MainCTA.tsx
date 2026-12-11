@@ -1,3 +1,4 @@
+import { telHref } from "@config/site";
 import { formatPhone } from "@content/company";
 
 /** Ported from 1stclassnextjs/src/app/components/MainCTA.js */
@@ -12,7 +13,7 @@ export function MainCTA({ phone }: { phone: string }) {
         </div>
         <div className="flex mt-6 lg:mt-0 items-center">
           <a
-            href={`tel:${phone}`}
+            href={telHref(phone)}
             className="rounded-md bg-[#004e82] px-4 py-3 text-lg font-semibold text-white hover:text-[#2ca4f2] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Call {formattedPhone}

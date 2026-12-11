@@ -15,7 +15,7 @@ export const referral = {
     name: "Troy Warner",
     title: "President & CEO",
     nmls: "102983",
-    phone: "(801) 597-8832",
+    phone: "801-597-8832",
     tel: "+18015978832",
     email: "loans@troywarner.com",
   },
@@ -196,11 +196,11 @@ export const referral = {
     },
     {
       q: "I'm a loan officer. Can I talk to you directly?",
-      a: "Yes. If you have three or more years of mortgage experience, schedule a confidential conversation with Troy Warner, President & CEO. Call or text (801) 597-8832 or email loans@troywarner.com. Experienced retail and wholesale loan officers are welcome.",
+      a: "Yes. If you have three or more years of mortgage experience, schedule a confidential conversation with Troy Warner, President & CEO. Call or text 801-597-8832 or email loans@troywarner.com. Experienced retail and wholesale loan officers are welcome.",
     },
     {
       q: "Who runs the program and who do I contact?",
-      a: "The Partner/Recruiting Referral Program is run by Troy Warner, President & CEO. Call (801) 597-8832 or email loans@troywarner.com for details.",
+      a: "The Partner/Recruiting Referral Program is run by Troy Warner, President & CEO. Call 801-597-8832 or email loans@troywarner.com for details.",
     },
   ],
 

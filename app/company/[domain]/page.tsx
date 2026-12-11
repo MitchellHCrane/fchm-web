@@ -13,6 +13,10 @@ export const dynamic = "error";
 
 type Params = Promise<{ domain: string }>;
 
+const HOME_TITLE = "First Class Home Mortgage | Home Loans in South Jordan, Utah";
+const HOME_DESCRIPTION =
+  "First Class Home Mortgage (NMLS #1843) takes the hassle out of buying or refinancing a home. Two South Jordan, Utah offices — call 385-999-1871 or 801-597-8832.";
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { domain } = await params;
   const tenant = getCompanyTenant(domain);
@@ -20,9 +24,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const url = `https://${tenant.host}/`;
   return buildPageMetadata({
     url,
-    title: "First Class Home Mortgage | Hassle-Free Home Buying",
-    description:
-      "We take the hassle out of your home buying experience. Contact us today to find the right mortgage solution for you.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     ogImage: `https://${tenant.host}${companyContent.ogImages.home}`,
   });
 }
@@ -37,12 +40,10 @@ export default async function CompanyHome({ params }: { params: Params }) {
     <>
       <JsonLd
         data={webPageSchema({
-          name: "First Class Home Mortgage | Hassle-Free Home Buying",
-          description:
-            "We take the hassle out of your home buying experience. Contact us today to find the right mortgage solution for you.",
+          name: HOME_TITLE,
+          description: HOME_DESCRIPTION,
           url,
           image: `https://${tenant.host}${companyContent.ogImages.home}`,
-          withSearchAction: true,
         })}
       />
       <HeroOne phone={tenant.phone} />

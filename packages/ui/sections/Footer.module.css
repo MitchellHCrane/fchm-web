@@ -26,6 +26,19 @@
   margin-bottom: 8px;
 }
 
+/* stacked footer lines (license lines, offices) need a little air */
+.footerP + .footerP {
+  margin-top: 6px;
+}
+
+.footerAddress {
+  font-style: normal;
+}
+
+.footerAddress + .footerAddress {
+  margin-top: 16px;
+}
+
 .footerP,
 .footerP a {
   font-size: 14px;

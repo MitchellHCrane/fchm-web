@@ -1,4 +1,5 @@
 "use client";
+import { telHref } from "@config/site";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
@@ -10,7 +11,7 @@ import {
   DisclosurePanel,
 } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-import { ChevronDownIcon, PhoneIcon, EnvelopeIcon } from "@heroicons/react/20/solid";
+import { ChevronDownIcon, PhoneIcon, EnvelopeIcon, MapPinIcon } from "@heroicons/react/20/solid";
 import { companyContent, formatPhone } from "@content/company";
 
 /**
@@ -79,10 +80,13 @@ export function Navbar({ phone }: { phone: string }) {
   const formattedPhone = formatPhone(phone);
 
   const callsToAction = [
-    { name: "Call", href: `tel:${phone}`, icon: PhoneIcon },
+    { name: "Call", href: telHref(phone), icon: PhoneIcon },
     { name: "Email", href: `mailto:${companyContent.email}`, icon: EnvelopeIcon },
+    { name: "Offices", href: "/contact", icon: MapPinIcon },
   ];
   const resources = [
+    { name: "About Us", href: "/about", target: "_self" },
+    { name: "FAQ", href: "/faq", target: "_self" },
     { name: "Get Pre-Approved", href: companyContent.applicationUrl, target: "_blank" },
     { name: "Mortgage Calculator", href: "/mortgage-calculator", target: "_self" },
     { name: "Loan Application", href: companyContent.applicationUrl, target: "_blank" },
@@ -121,7 +125,7 @@ export function Navbar({ phone }: { phone: string }) {
             label="Contact"
             panelClassName="w-screen max-w-md overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5"
           >
-              <div className="grid grid-cols-2 divide-x divide-gray-900/5 bg-gray-50">
+              <div className="grid grid-cols-3 divide-x divide-gray-900/5 bg-gray-50">
                 {callsToAction.map((item) => (
                   <a key={item.name} href={item.href} className="flex items-center justify-center gap-x-2.5 p-3 hover:bg-gray-100">
                     <item.icon aria-hidden="true" className="size-5 flex-none text-[#004e82]" />
@@ -134,7 +138,7 @@ export function Navbar({ phone }: { phone: string }) {
             Testimonials
           </a>
           <a
-            href={`tel:${phone}`}
+            href={telHref(phone)}
             className="rounded-md bg-[#f5bb54] hover:bg-[#f5bb54]/85 px-2 py-1 font-semibold text-white shadow-sm focus-visible:outline-offset-2 focus-visible:outline-[#f5bb54]"
           >
             Call {formattedPhone}
@@ -170,6 +174,9 @@ export function Navbar({ phone }: { phone: string }) {
                     ))}
                   </DisclosurePanel>
                 </Disclosure>
+                <Link href="/contact" className="-mx-3 block rounded-lg px-3 py-2 hover:bg-gray-50">
+                  Contact &amp; Offices
+                </Link>
                 <Link href="/testimonials" className="-mx-3 block rounded-lg px-3 py-2 hover:bg-gray-50">
                   Testimonials
                 </Link>
@@ -183,7 +190,7 @@ export function Navbar({ phone }: { phone: string }) {
                   Terms &amp; Conditions
                 </Link>
                 <a
-                  href={`tel:${phone}`}
+                  href={telHref(phone)}
                   className="rounded-md bg-[#f5bb54] hover:bg-[#f5bb54]/85 px-2 py-1 font-semibold text-white shadow-sm focus-visible:outline-offset-2 focus-visible:outline-[#f5bb54]"
                 >
                   Call {formattedPhone}

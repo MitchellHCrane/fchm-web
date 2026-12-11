@@ -9,6 +9,24 @@ const nextConfig = {
     // required with output: "export" — no Image Optimization server at runtime.
     unoptimized: true,
   },
+  // DEV ONLY: in production Netlify rewrites 1stclasshomemortgage.com/<path>
+  // to /company/1stclasshomemortgage/<path> (public/_redirects). `next dev`
+  // has no Netlify, so mirror that here so the company site's own links
+  // (/contact, /about, /faq, ...) work on localhost. Never applied to the
+  // static export (rewrites aren't supported with output: "export").
+  ...(process.env.NODE_ENV === "development"
+    ? {
+        async rewrites() {
+          return [
+            {
+              source:
+                "/:path((?!company|sites|referral|dpa|_next|brand|headshots|icons|backgrounds|docs|api|favicon\\.ico).*)",
+              destination: "/company/1stclasshomemortgage/:path",
+            },
+          ];
+        },
+      }
+    : {}),
   eslint: {
     // CI runs lint separately; don't fail the build on it.
     ignoreDuringBuilds: true,

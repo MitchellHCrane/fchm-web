@@ -1,3 +1,4 @@
+import { buildRobotsTxt } from "@seo/robots";
 import { getOfficer, officerSlugs } from "@content/officers";
 import { shared } from "@config/site";
 
@@ -16,9 +17,10 @@ export async function GET(
   const officer = getOfficer(slug);
   const base = shared.officerBaseUrl(slug);
 
-  const body = officer?.seo?.noindex
-    ? `User-agent: *\nDisallow: /\n`
-    : `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`;
+  const body = buildRobotsTxt({
+    sitemapUrl: `${base}/sitemap.xml`,
+    noindex: officer?.seo?.noindex,
+  });
 
   return new Response(body, { headers: { "Content-Type": "text/plain" } });
 }

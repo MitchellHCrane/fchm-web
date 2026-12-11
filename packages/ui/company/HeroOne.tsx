@@ -1,3 +1,4 @@
+import { telHref } from "@config/site";
 import { companyContent, formatPhone } from "@content/company";
 
 /** Ported from 1stclassnextjs/src/app/components/HeroOne.js */
@@ -17,7 +18,7 @@ export function HeroOne({ phone }: { phone: string }) {
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <a
-                href={`tel:${phone}`}
+                href={telHref(phone)}
                 className="rounded-md bg-[#f5bb54] hover:bg-[#f5bb54]/85 px-3.5 py-2.5 font-semibold text-white shadow-sm focus-visible:outline-offset-2 focus-visible:outline-[#f5bb54]"
               >
                 Call {formattedPhone}

@@ -1,4 +1,4 @@
-import type { PostalAddress } from "@content/schema";
+import { shared } from "@config/site";
 
 /**
  * The company marketing site (`app/company/[domain]/`), served on
@@ -23,42 +23,12 @@ export const companyTenants: Record<DomainKey, CompanyTenant> = {
   },
 };
 
-/** Labeled offices and phone numbers shown on the company site. */
-export const companyContact: {
-  offices: { label: string; address: PostalAddress }[];
-  phones: { label: string; phone: string }[]; // phone: digits only
-} = {
-  offices: [
-    {
-      label: "Corporate Office",
-      address: {
-        line1: "10808 River Front Parkway, Suite #3035",
-        line2: "South Jordan, UT 84095",
-        city: "South Jordan",
-        region: "UT",
-        postalCode: "84095",
-        country: "US",
-        mapsUrl: "https://goo.gl/maps/o97dcDxGxFcAcRheA",
-      },
-    },
-    {
-      label: "Branch Office",
-      address: {
-        line1: "10416 S 1055 W Suite 102",
-        line2: "South Jordan, UT 84095 United States",
-        city: "South Jordan",
-        region: "UT",
-        postalCode: "84095",
-        country: "US",
-        mapsUrl:
-          "https://www.google.com/maps/search/?api=1&query=10416+S+1055+W+Suite+102+South+Jordan+UT+84095",
-      },
-    },
-  ],
-  phones: [
-    { label: "Troy Warner", phone: "8015978832" },
-    { label: "Corporate", phone: "3859991871" },
-  ],
+/** Offices + phone numbers shown on the company site. Derived from the one
+ *  shared source (packages/config/site.ts) so every tier stays identical. */
+export const companyContact = {
+  offices: shared.company.offices,
+  emails: shared.company.emails,
+  fax: shared.company.fax,
 };
 
 export const domainKeys = Object.keys(companyTenants) as DomainKey[];
@@ -74,18 +44,12 @@ export function formatPhone(phone: string): string {
 /** Static per-tenant content that doesn't vary by domain today. */
 export const companyContent = {
   legalName: "First Class Home Mortgage",
-  email: "loans@troywarner.com",
+  email: shared.company.emails[0],
   applicationUrl: "https://firstclasshomemortgage.my1003app.com/102983/register",
   dpaUrl: "https://dpa.1stclasshomemortgage.com/",
   referralUrl: "https://referral.1stclasshomemortgage.com/",
   helocUrl: "https://flow.avenfoundry.com?i=3ed1d582-10ee-423c-923a-4d98a59722e9",
-  fax: "(801)-303-7083",
-  // REVIEW: this is what the live footer says today — a Colorado disclosure
-  // alongside the company NMLS. Confirm intended (not a copy-paste leftover).
-  license: {
-    line1: "Regulated by the Colorado Division of Real Estate NMLS #2719095",
-    line2: "Company NMLS #1843",
-  },
+  fax: shared.company.fax,
   social: {
     facebook: "https://www.facebook.com/1stClassHomeMortgage",
     instagram: "https://www.instagram.com/firstclasshomemortgage/",

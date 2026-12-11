@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { companyContact, companyContent, formatPhone } from "@content/company";
+import { companyContact, companyContent } from "@content/company";
+import { companyLicenseLines, shared, telHref } from "@config/site";
 
 const socialIcons: { name: string; href: string; path: string; viewBox?: string }[] = [
   {
@@ -24,17 +25,13 @@ const socialIcons: { name: string; href: string; path: string; viewBox?: string 
   },
 ];
 
-/** Ported from 1stclassnextjs/src/app/components/Footer.js */
+/** Ported from 1stclassnextjs/src/app/components/Footer.js. Contact/office/
+ *  license data comes from packages/config/site.ts (shared with every tier). */
 export function Footer() {
-  const contact: { name: string; href?: string }[] = [
-    ...companyContact.phones.map(({ label, phone }) => ({
-      name: `${label}: ${formatPhone(phone)}`,
-      href: `tel:${phone}`,
-    })),
-    { name: companyContent.email, href: `mailto:${companyContent.email}` },
-    { name: `Fax: ${companyContent.fax}` },
-  ];
   const links = [
+    { name: "About Us", href: "/about" },
+    { name: "FAQ", href: "/faq" },
+    { name: "Contact Us", href: "/contact" },
     { name: "Testimonials", href: "/testimonials" },
     { name: "Mortgage Calculator", href: "/mortgage-calculator" },
     { name: "Loan Application", href: companyContent.applicationUrl },
@@ -49,21 +46,42 @@ export function Footer() {
     <footer className="bg-white">
       <div className="mx-auto max-w-7xl px-6 pb-8 pt-16 lg:px-8 lg:pt-24">
         <div className="grid md:grid-cols-4 gap-8 xl:col-span-2">
-          <Image alt="Company name" src="/company/images/fchmLogoColor.png" width={32} height={32} />
+          <Image alt="First Class Home Mortgage" src="/company/images/fchmLogoColor.png" width={32} height={32} />
+          <div>
+            <h3 className="text-sm/6 font-semibold text-gray-900">Offices</h3>
+            <div className="mt-6 space-y-6">
+              {companyContact.offices.map((office) => (
+                <address key={office.id} className="not-italic text-sm/6 text-gray-600">
+                  <span className="font-semibold text-gray-900">{office.label}</span>
+                  <br />
+                  <a href={office.address.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-gray-900">
+                    {office.address.line1}
+                    <br />
+                    {office.address.line2}
+                  </a>
+                  <br />
+                  {office.phoneLabel}:{" "}
+                  <a href={telHref(office.phone)} className="hover:text-gray-900">
+                    {office.phone}
+                  </a>
+                  <br />
+                  {office.nmlsLabel} #{office.nmls}
+                </address>
+              ))}
+            </div>
+          </div>
           <div>
             <h3 className="text-sm/6 font-semibold text-gray-900">Contact</h3>
-            <ul role="list" className="mt-6 space-y-4">
-              {contact.map((item) => (
-                <li key={item.name}>
-                  {item.href ? (
-                    <a href={item.href} className="text-sm/6 text-gray-600 hover:text-gray-900">
-                      {item.name}
-                    </a>
-                  ) : (
-                    <span className="text-sm/6 text-gray-600">{item.name}</span>
-                  )}
+            <ul role="list" className="mt-6 space-y-4 text-sm/6 text-gray-600">
+              {companyContact.emails.map((email) => (
+                <li key={email}>
+                  Email:{" "}
+                  <a href={`mailto:${email}`} className="hover:text-gray-900 break-all">
+                    {email}
+                  </a>
                 </li>
               ))}
+              <li>Fax: {companyContact.fax}</li>
             </ul>
           </div>
           <div>
@@ -78,29 +96,17 @@ export function Footer() {
               ))}
             </ul>
           </div>
-          <div>
-            <h3 className="text-sm/6 font-semibold text-gray-900">Offices</h3>
-            <div className="mt-6 space-y-4">
-              {companyContact.offices.map(({ label, address }) => (
-                <p key={label} className="text-sm/6 text-gray-600 hover:text-gray-900">
-                  <span className="font-semibold text-gray-900">{label}</span>
-                  <br />
-                  <a href={address.mapsUrl} target="_blank" rel="noreferrer">
-                    {address.line1}
-                    <br />
-                    {address.line2}
-                  </a>
-                </p>
-              ))}
-            </div>
-          </div>
         </div>
-        <div className="mt-8 border-t border-gray-900/10 pt-8 lg:mt-12 lg:flex lg:items-center lg:justify-between">
-          <div>
-            <h3 className="text-sm/6 font-semibold text-gray-900">License:</h3>
-            <p className="mt-2 text-sm/6 text-gray-600">{companyContent.license.line1}</p>
-            <p className="mt-2 text-sm/6 text-gray-600">{companyContent.license.line2}</p>
-          </div>
+        <div className="mt-8 border-t border-gray-900/10 pt-8 lg:mt-12">
+          <h3 className="text-sm/6 font-semibold text-gray-900">Licensing</h3>
+          {companyLicenseLines().map((line) => (
+            <p key={line} className="mt-2 text-sm/6 text-gray-600">{line}</p>
+          ))}
+          <p className="mt-2 text-sm/6 text-gray-600">
+            <a href={shared.company.nmlsConsumerAccessUrl} target="_blank" rel="noreferrer" className="underline hover:text-gray-900">
+              Verify our licenses on NMLS Consumer Access
+            </a>
+          </p>
         </div>
         <div className="mt-8 border-t border-gray-900/10 pt-8 md:flex md:items-center md:justify-between">
           <div className="flex gap-x-6 md:order-2">
@@ -113,7 +119,7 @@ export function Footer() {
               </a>
             ))}
           </div>
-          <p className="mt-8 text-sm/6 text-gray-600 md:order-1 md:mt-0">&copy; {new Date().getFullYear()} First Class Home Mortgage. All rights reserved.</p>
+          <p className="mt-8 text-sm/6 text-gray-600 md:order-1 md:mt-0">&copy; {new Date().getFullYear()} {shared.company.legalEntityName}. All rights reserved.</p>
         </div>
       </div>
     </footer>

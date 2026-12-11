@@ -40,7 +40,6 @@ export default async function MortgageCalculatorPage({ params }: { params: Param
             "Use our mortgage calculator to estimate your monthly payments and find the best mortgage solution for your needs.",
           url,
           image: `https://${tenant.host}${companyContent.ogImages.mortgageCalculator}`,
-          withSearchAction: true,
         })}
       />
       <div className="text-center px-8">

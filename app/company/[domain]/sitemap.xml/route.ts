@@ -3,7 +3,7 @@ import { domainKeys, getCompanyTenant } from "@content/company";
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
-const ROUTES = ["", "/testimonials", "/careers", "/privacy-policy", "/terms", "/mortgage-calculator", "/sms-consent"];
+const ROUTES = ["", "/about", "/faq", "/contact", "/testimonials", "/careers", "/privacy-policy", "/terms", "/mortgage-calculator", "/sms-consent"];
 
 export function generateStaticParams() {
   return domainKeys.map((domain) => ({ domain }));

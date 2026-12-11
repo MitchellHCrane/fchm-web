@@ -6,12 +6,13 @@ import { GetStarted } from "@ui/sections/GetStarted";
 import { LoanCalculator } from "@ui/sections/LoanCalculator";
 import { Footer } from "@ui/sections/Footer";
 import { WhyChoose } from "@ui/sections/WhyChoose";
-import { IntroVideo, Testimonials, Faq } from "@ui/sections/Extras";
+import { About, IntroVideo, Testimonials, Faq } from "@ui/sections/Extras";
 
 const OPTIONAL: Record<
   OfficerSectionId,
   (p: { officer: Officer }) => React.ReactNode
 > = {
+  about: About,
   whyChoose: WhyChoose,
   socialVerse: WhyChoose, // same widget, different section label
   introVideo: IntroVideo,
