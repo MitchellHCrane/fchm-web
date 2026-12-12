@@ -29,7 +29,6 @@ export function GetStarted() {
           title="Buy Before You Sell"
           description="Found your next home but haven't sold your current one? We have loan options that let you buy first and sell later."
           iconName="buyBeforeSellIcon"
-          href="/mortgage-programs/"
         />
         <GetStartedItem
           title="Self-Employed Borrowers"

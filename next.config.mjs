@@ -20,13 +20,16 @@ const nextConfig = {
   ...(process.env.NODE_ENV === "development"
     ? {
         async rewrites() {
-          return [
-            {
-              source:
-                "/:path((?!company|sites|referral|dpa|_next|brand|headshots|icons|backgrounds|docs|api|favicon\\.ico).*)",
-              destination: "/company/1stclasshomemortgage/:path",
-            },
-          ];
+          // beforeFiles: must win over app/page.tsx so "/" is the company home.
+          return {
+            beforeFiles: [
+              {
+                source:
+                  "/:path((?!company|sites|referral|dpa|_next|brand|headshots|icons|backgrounds|docs|api|favicon\\.ico).*)",
+                destination: "/company/1stclasshomemortgage/:path",
+              },
+            ],
+          };
         },
       }
     : {}),
