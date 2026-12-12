@@ -29,6 +29,7 @@ const socialIcons: { name: string; href: string; path: string; viewBox?: string 
  *  license data comes from packages/config/site.ts (shared with every tier). */
 export function Footer() {
   const links = [
+    { name: "Mortgage Programs", href: "/mortgage-programs" },
     { name: "About Us", href: "/about" },
     { name: "FAQ", href: "/faq" },
     { name: "Contact Us", href: "/contact" },

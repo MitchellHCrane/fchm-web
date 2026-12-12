@@ -85,6 +85,7 @@ export function Navbar({ phone }: { phone: string }) {
     { name: "Offices", href: "/contact", icon: MapPinIcon },
   ];
   const resources = [
+    { name: "Mortgage Programs", href: "/mortgage-programs", target: "_self" },
     { name: "About Us", href: "/about", target: "_self" },
     { name: "FAQ", href: "/faq", target: "_self" },
     { name: "Get Pre-Approved", href: companyContent.applicationUrl, target: "_blank" },

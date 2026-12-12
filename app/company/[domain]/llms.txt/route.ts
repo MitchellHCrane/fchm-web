@@ -1,5 +1,6 @@
 import { domainKeys, getCompanyTenant } from "@content/company";
 import { companyLicenseLines, LICENSED_STATES, shared } from "@config/site";
+import { overview, programPages } from "@content/programs";
 
 /**
  * /llms.txt — a plain-text summary for AI assistants (llmstxt.org). Built from
@@ -41,6 +42,15 @@ ${companyLicenseLines()
   .map((l) => `- ${l}`)
   .join("\n")}
 - Verify: ${c.nmlsConsumerAccessUrl}
+
+## Mortgage programs
+${overview.categories
+  .map((c) => `- ${c.heading}${c.bullets.length ? `: ${c.bullets.join("; ")}` : ""}`)
+  .join("\n")}
+
+Program pages:
+- [All mortgage programs](${site}/mortgage-programs/)
+${programPages.map((p) => `- [${p.label}](${site}/mortgage-programs/${p.slug}/)`).join("\n")}
 
 ## Pages
 - [About us](${site}/about/)

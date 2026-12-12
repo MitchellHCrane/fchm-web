@@ -350,3 +350,50 @@ function absolute(src: string, base: string): string {
   if (src.startsWith("http")) return src;
   return `${base}${src.startsWith("/") ? "" : "/"}${src}`;
 }
+
+/** A mortgage program page as a Schema.org Service offered by the company. */
+export function programServiceSchema(p: {
+  name: string;
+  description: string;
+  url: string;
+  serviceType: string;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${p.url}#service`,
+    name: p.name,
+    serviceType: p.serviceType,
+    description: p.description,
+    url: p.url,
+    provider: { "@id": ORG_ID },
+    areaServed: LICENSED_STATES.map((name) => ({ "@type": "State", name })),
+  };
+}
+
+export function breadcrumbSchema(items: { name: string; url: string }[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: it.url,
+    })),
+  };
+}
+
+/** The overview page's list of program pages. */
+export function itemListSchema(items: { name: string; url: string }[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      url: it.url,
+    })),
+  };
+}
