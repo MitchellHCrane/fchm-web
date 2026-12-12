@@ -64,9 +64,10 @@ export const shared: SharedConfig = {
       "Regulated by the Colorado Division of Real Estate",
     ],
     fax: "801-303-7083",
-    // Both business emails (Troy, Dec 2026). Shown in every footer, the
-    // contact page, llms.txt and the structured data.
-    emails: ["loans@troywarner.com", "CS@FirstClassHomeMortgage.com"],
+    // Business emails shown in every footer, the contact page, llms.txt and
+    // the structured data. Troy's request mentions a second address; add it
+    // here once he confirms which one.
+    emails: ["loans@troywarner.com"],
     principal: { name: "Troy Warner", title: "President & CEO", nmls: "102983" },
     nmlsConsumerAccessUrl:
       "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/1843",
