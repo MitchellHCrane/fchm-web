@@ -54,7 +54,7 @@ export const faqContent: { title: string; description: string; items: FaqItem[] 
   items: [
     {
       q: "Where is First Class Home Mortgage located?",
-      a: `We have two offices in South Jordan, Utah: ${officeSentence}. You can also reach us by email at ${shared.company.emails[0]}.`,
+      a: `We have two offices in South Jordan, Utah: ${officeSentence}. You can also reach us by email at ${shared.company.emails.join(" or ")}.`,
       link: { href: "/contact/", label: "Office locations and directions" },
     },
     {
@@ -72,7 +72,8 @@ export const faqContent: { title: string; description: string; items: FaqItem[] 
     },
     {
       q: "What kinds of home loans can you help with?",
-      a: "We help with home purchase and refinance loans, including options for first-time home buyers, down payment assistance programs and home equity lines of credit (HELOCs). The best loan depends on your goals, credit and property, so a short conversation with a loan officer is the quickest way to find the right fit.",
+      a: "We offer conventional, FHA, VA, USDA, jumbo and construction loans; bank statement, 1099 and other Non-QM programs for self-employed borrowers; first-time homebuyer and down payment assistance programs; DSCR loans for real estate investors; rate-and-term and cash-out refinancing, HELOCs and fixed-rate second mortgages; and reverse mortgages. The best loan depends on your goals, credit and property, so a short conversation with a loan officer is the quickest way to find the right fit.",
+      link: { href: "/mortgage-programs/", label: "See all mortgage programs" },
     },
     {
       q: "How do I get pre-approved for a mortgage?",
@@ -99,7 +100,7 @@ export const faqContent: { title: string; description: string; items: FaqItem[] 
     },
     {
       q: "How do I contact First Class Home Mortgage?",
-      a: `Call our Main Office at ${shared.company.offices[0]?.phone} or our South Jordan Loan Origination Office at ${shared.company.offices[1]?.phone}, email ${shared.company.emails[0]}, or send a fax to ${shared.company.fax}.`,
+      a: `Call our Main Office at ${shared.company.offices[0]?.phone} or our South Jordan Loan Origination Office at ${shared.company.offices[1]?.phone}, email ${shared.company.emails.join(" or ")}, or send a fax to ${shared.company.fax}.`,
       link: { href: "/contact/", label: "Contact us" },
     },
     {
